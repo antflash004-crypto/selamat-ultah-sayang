@@ -26,6 +26,121 @@
     @media(max-width:700px){.section{padding:72px 0;width:calc(100% - 28px)}.hero{min-height:80svh}.panel{padding:36px 16px;border-radius:22px}.photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:28px}.photo-card:nth-child(2){margin-top:18px}.photo-card:nth-child(3){grid-column:1/3;width:min(78%,310px);justify-self:center;margin-top:5px}.photo-frame{height:clamp(155px,52vw,235px)}.reminder-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:130px 190px 130px;gap:12px;margin-top:32px}.bubble{padding:13px 10px;border-radius:16px}.bubble p{font-size:21px}.bubble small{font-size:8px}.bubble.b1{grid-column:1;grid-row:1}.bubble.b2{grid-column:2;grid-row:1}.gift-center{grid-column:1/3;grid-row:2}.gift-caption{top:calc(50% + 72px)}.bubble.b3{grid-column:1;grid-row:3}.bubble.b4{grid-column:2;grid-row:3}.gift-center:before{width:150px;height:150px}.letter{padding:34px 24px}.letter:before{inset:8px}.music-control{top:10px;right:10px;padding:9px 12px}}
     @media(max-width:360px){.bubble p{font-size:19px}.photo-frame{height:150px}.photo-card{padding:7px 7px 11px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+    /* Calm seaside animation: separate layers, smooth motion and seamless cloud loop. */
+    .garden-section{width:min(1100px,calc(100% - 30px));margin:0 auto;padding:22px 0 76px}
+    .garden-heading{text-align:center;margin:0 0 24px}
+    .garden-heading .eyebrow{letter-spacing:.28em}
+    .garden-heading h2{font:500 clamp(32px,5vw,54px)/1.12 var(--serif);color:var(--wine);margin:10px 0}
+    .garden-heading p{font:22px var(--script);color:var(--muted);margin:0}
+    .landscape{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16/8.4;min-height:300px;border-radius:26px;border:1px solid #fff9f2;box-shadow:0 24px 70px #754e4a18;background:#f7dfd0}
+    .landscape svg{display:block;width:100%;height:100%}
+    .sun-halo{transform-box:fill-box;transform-origin:center;animation:haloPulse 7s ease-in-out infinite}
+    .sun-core{transform-box:fill-box;transform-origin:center;animation:sunDrift 7s ease-in-out infinite}
+    .cloud-track{animation:cloudTravel 24s linear infinite;will-change:transform}
+    .cloud-track.slower{animation-duration:31s;animation-delay:-13s;opacity:.72}
+    .water-glint{animation:waterGlint 7s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+    .butterfly-flight{transform-box:fill-box;transform-origin:center;animation:butterflyDrift 7s ease-in-out infinite;will-change:transform}
+    .butterfly-flight.delay{animation-delay:-3.5s}
+    .butterfly-wing-left{transform-box:view-box;transform-origin:0px 0px;animation:wingBeat .48s ease-in-out infinite alternate}
+    .butterfly-wing-right{transform-box:view-box;transform-origin:0px 0px;animation:wingBeat .48s ease-in-out infinite alternate-reverse}
+    .flower-sway{transform-box:fill-box;transform-origin:50% 100%;animation:flowerSway 7s ease-in-out infinite;will-change:transform}
+    .flower-sway.delay{animation-delay:-2.7s}
+    .scene-caption{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 7px 0;color:#9a7776;font:18px var(--script)}
+    .scene-caption span:last-child{font:10px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#b18d88}
+    @keyframes haloPulse{0%,100%{opacity:.34;transform:scale(.97)}50%{opacity:.62;transform:scale(1.045)}}
+    @keyframes sunDrift{0%,100%{transform:translate(0,0)}25%{transform:translate(1px,-2px)}50%{transform:translate(0,-4px)}75%{transform:translate(-1px,-2px)}}
+    @keyframes cloudTravel{from{transform:translateX(-1200px)}to{transform:translateX(0)}}
+    @keyframes waterGlint{0%,100%{opacity:.35;transform:translateX(-5px)}50%{opacity:.7;transform:translateX(5px)}}
+    @keyframes butterflyDrift{0%,100%{transform:translate(0,0) rotate(-3deg)}25%{transform:translate(10px,-9px) rotate(2deg)}50%{transform:translate(20px,-2px) rotate(-1deg)}75%{transform:translate(9px,6px) rotate(3deg)}}
+    @keyframes wingBeat{from{transform:scaleX(.22)}to{transform:scaleX(1)}}
+    @keyframes flowerSway{0%,100%{transform:rotate(-1.8deg)}50%{transform:rotate(1.8deg)}}
+    @media(max-width:650px){.landscape{aspect-ratio:16/9;min-height:0;border-radius:18px}.scene-caption{font-size:16px}.scene-caption span:last-child{font-size:8px}}
+    @media(prefers-reduced-motion:reduce){.landscape *{animation:none!important}}
+
+
+    /* Final responsive polish: consistent rhythm, readable type and no clipped artwork. */
+    html{scroll-padding-top:18px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+    body{min-width:320px;line-height:1.5}
+    img,svg{max-width:100%}
+    .page{width:100%;overflow:clip}
+    .section{width:min(1040px,calc(100% - 48px));padding:clamp(64px,8vw,96px) 0}
+    .hero{min-height:min(820px,88svh);padding-inline:16px}
+    .hero h2{font-size:clamp(48px,8.5vw,112px);line-height:1.02;overflow-wrap:anywhere}
+    .hero-copy{font-size:clamp(20px,3vw,26px)}
+    .garden-section{width:min(1100px,calc(100% - 48px));padding:18px 0 clamp(56px,7vw,82px)}
+    .garden-heading{margin-bottom:clamp(18px,3vw,28px)}
+    .garden-heading h2{font-size:clamp(30px,4.8vw,52px)}
+    .landscape{width:100%;aspect-ratio:1.905/1;min-height:0;height:auto;border-radius:clamp(16px,2.2vw,26px);background:linear-gradient(180deg,#f1d0cb,#fff0d9);}
+    .landscape svg{width:100%;height:100%;aspect-ratio:1200/630;object-fit:contain}
+    .scene-caption{flex-wrap:wrap;padding-inline:4px}
+    .panel{padding:clamp(26px,4vw,48px) clamp(18px,3.2vw,34px)}
+    .photos{gap:clamp(14px,2vw,22px)}
+    .photo-frame{height:clamp(190px,25vw,290px)}
+    .reminder-layout{gap:clamp(12px,2vw,20px)}
+    .bubble p{font-size:clamp(19px,2.2vw,23px);overflow-wrap:anywhere}
+    .letter{width:min(100%,760px)}
+    .letter-copy{overflow-wrap:anywhere}
+    .music-control{max-width:calc(100vw - 24px)}
+    button:focus-visible{outline:3px solid #c77f88;outline-offset:4px}
+    @media (min-width:1200px){.section{padding-block:100px}.landscape{box-shadow:0 26px 76px #754e4a1b}}
+    @media (max-width:700px){
+      .section{width:calc(100% - 32px);padding:66px 0}
+      .hero{min-height:76svh;padding-top:64px}
+      .hero h2{font-size:clamp(48px,12vw,76px)}
+      .garden-section{width:calc(100% - 28px);padding:10px 0 58px}
+      .landscape{aspect-ratio:16/9;border-radius:18px}
+      .scene-caption{font-size:16px;justify-content:center;text-align:center}
+      .scene-caption span:last-child{font-size:8px}
+      .panel{padding:30px 16px;border-radius:20px}
+      .photos{gap:14px}
+      .photo-frame{height:clamp(160px,43vw,220px)}
+      .reminder-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(116px,auto) 170px minmax(116px,auto);gap:12px}
+      .bubble{min-height:116px;padding:14px 10px}
+      .bubble p{font-size:clamp(18px,4.4vw,21px)}
+      .gift-center{min-height:170px}
+      .letter{padding:34px 24px}
+    }
+    @media (max-width:520px){
+      .intro{padding:24px 18px;min-height:100svh}
+      .intro h1{font-size:clamp(48px,14vw,66px)}
+      .script-sub{font-size:22px;margin-bottom:26px}
+      .envelope-wrap{width:min(310px,82vw);height:205px}
+      .garden-heading h2{font-size:clamp(29px,8vw,39px)}
+      .garden-heading p{font-size:20px}
+      .photos{grid-template-columns:minmax(0,1fr);gap:20px;max-width:360px;margin-inline:auto}
+      .photo-card,.photo-card:nth-child(2),.photo-card:nth-child(3){grid-column:auto;width:100%;margin:0;transform:none}
+      .photo-frame{height:auto;aspect-ratio:4/3}
+      .photo-card:nth-child(2){margin-top:0}
+      .reminder-layout{grid-template-rows:minmax(112px,auto) 158px minmax(112px,auto);gap:10px}
+      .bubble{min-height:112px;padding:12px 8px}
+      .bubble p{font-size:clamp(17px,4.7vw,20px);line-height:1.12}
+      .bubble small{font-size:7px;letter-spacing:.13em}
+      .gift-center{min-height:158px}
+      .gift-caption{font-size:18px;top:calc(50% + 70px)}
+      .letter{padding:30px 19px}
+      .letter:before{inset:7px}
+      .letter-copy{font-size:22px;line-height:1.48}
+      .ending{padding:42px 18px;border-radius:22px}
+      footer{font-size:9px;letter-spacing:.12em}
+    }
+    @media (max-width:380px){
+      .section{width:calc(100% - 26px)}
+      .garden-section{width:calc(100% - 22px)}
+      .landscape{aspect-ratio:1.55/1}
+      .landscape svg{object-fit:contain}
+      .reminder-layout{grid-template-rows:minmax(108px,auto) 148px minmax(108px,auto);gap:8px}
+      .bubble{min-height:108px}
+      .bubble p{font-size:17px}
+      .gift-center{min-height:148px}
+      .gift-art{transform:scale(.88)}
+      .gift-caption{font-size:16px;top:calc(50% + 66px)}
+      .music-control{font-size:12px;padding:8px 10px}
+    }
+    @media (hover:hover) and (pointer:fine){.photo-card:hover{transform:rotate(0) translateY(-7px)}}
+    @media (hover:none){.photo-card:hover{transform:rotate(var(--tilt))}}
+    @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+
   </style>
 </head>
 <body>
@@ -40,6 +155,86 @@
     </div></section>
     <main id="main">
       <section class="section hero"><div class="reveal"><div class="ornament">✿</div><div class="eyebrow">today is all about you</div><h2>Happy Birthday <em>Tata.</em></h2><div class="divider"></div><div class="hero-copy">to my favorite girl, my pretty little world ♡</div><div class="scroll-hint">a little story for you<span>⌄</span></div></div></section>
+
+      <section class="garden-section" aria-label="A little seaside landscape for Tata">
+        <div class="garden-heading reveal">
+          <div class="eyebrow">a little place i made for you</div>
+          <h2>Your own little escape</h2>
+          <p>somewhere peaceful, just like you ♡</p>
+        </div>
+        <div class="landscape reveal">
+          <svg viewBox="0 0 1200 630" role="img" aria-label="A peaceful animated seaside garden with mountains, a cottage, birds, flowers and butterflies" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <linearGradient id="sceneSky" x2="0" y2="1"><stop stop-color="#f1d0cb"/><stop offset=".58" stop-color="#f9e2d1"/><stop offset="1" stop-color="#fff0d9"/></linearGradient>
+              <linearGradient id="sceneSea" x2="0" y2="1"><stop stop-color="#9bcfc8"/><stop offset="1" stop-color="#5caaa6"/></linearGradient>
+              <linearGradient id="sceneSun" x2="0" y2="1"><stop stop-color="#fff6d2"/><stop offset="1" stop-color="#f3c77e"/></linearGradient>
+              <linearGradient id="cottageWall" x2="1" y2="1"><stop stop-color="#fff4df"/><stop offset="1" stop-color="#e7c5a7"/></linearGradient>
+              <linearGradient id="roofTile" x2="0" y2="1"><stop stop-color="#bd8178"/><stop offset="1" stop-color="#87525a"/></linearGradient>
+              <linearGradient id="meadow" x2="0" y2="1"><stop stop-color="#a9c493"/><stop offset="1" stop-color="#789d78"/></linearGradient>
+              <filter id="sunBlur" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="22"/></filter>
+              <filter id="houseShadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+              <clipPath id="sceneClip"><rect width="1200" height="630" rx="24"/></clipPath>
+              <clipPath id="roofClip"><path d="M710 337L820 246L930 337Z"/></clipPath>
+            </defs>
+            <g clip-path="url(#sceneClip)">
+              <rect width="1200" height="630" fill="url(#sceneSky)"/>
+              <circle class="sun-halo" cx="972" cy="145" r="91" fill="#fff0bd" opacity=".5" filter="url(#sunBlur)"/>
+              <g class="sun-core"><circle cx="972" cy="145" r="57" fill="url(#sceneSun)"/><circle cx="972" cy="145" r="70" fill="none" stroke="#fff5d8" stroke-width="3" opacity=".7"/></g>
+              <!-- Repeated cloud pattern: it enters from the left and exits right without a visible reset. -->
+              <g class="cloud-track" fill="#fffaf4" opacity=".83">
+                <g><ellipse cx="185" cy="148" rx="68" ry="17"/><circle cx="160" cy="137" r="23"/><circle cx="190" cy="126" r="31"/><circle cx="222" cy="145" r="21"/><ellipse cx="720" cy="214" rx="56" ry="14"/><circle cx="700" cy="204" r="19"/><circle cx="729" cy="194" r="25"/><circle cx="755" cy="211" r="17"/></g>
+                <g transform="translate(1200 0)"><ellipse cx="185" cy="148" rx="68" ry="17"/><circle cx="160" cy="137" r="23"/><circle cx="190" cy="126" r="31"/><circle cx="222" cy="145" r="21"/><ellipse cx="720" cy="214" rx="56" ry="14"/><circle cx="700" cy="204" r="19"/><circle cx="729" cy="194" r="25"/><circle cx="755" cy="211" r="17"/></g>
+              </g>
+              <g class="cloud-track slower" fill="#fffdf8"><g><ellipse cx="470" cy="105" rx="43" ry="11"/><circle cx="453" cy="99" r="15"/><circle cx="477" cy="91" r="20"/><circle cx="498" cy="104" r="13"/></g><g transform="translate(1200 0)"><ellipse cx="470" cy="105" rx="43" ry="11"/><circle cx="453" cy="99" r="15"/><circle cx="477" cy="91" r="20"/><circle cx="498" cy="104" r="13"/></g></g>
+              <!-- Mountains -->
+              <path d="M-30 408 155 205 326 408Z" fill="#a9bcae"/><path d="m90 277 65-72 58 72-57-23-28 25-17-17Z" fill="#fff8ec"/>
+              <path d="M240 410 486 126 738 410Z" fill="#91ad9e"/><path d="m407 218 79-92 76 92-77-30-31 29-21-20Z" fill="#fffaf0"/>
+              <path d="M690 410 898 166 1135 410Z" fill="#829f94"/><path d="m829 247 69-81 67 82-68-27-27 25-19-19Z" fill="#fff8eb"/>
+              <!-- Sea -->
+              <path d="M0 375Q170 361 340 375T680 373T1020 370T1200 375V550H0Z" fill="url(#sceneSea)"/>
+              <path d="M0 390Q180 376 360 390T720 387T1200 385" fill="none" stroke="#e6f5e9" stroke-width="4" opacity=".65"/>
+              <g class="water-glint" fill="none" stroke="#e8f6e9" stroke-width="4" stroke-linecap="round"><path d="M80 430h82m75 34h62m140-45h100m95 55h78m115-42h84m90 38h72"/></g>
+              <g class="water-glint" style="animation-delay:-3.5s" fill="none" stroke="#d2eee5" stroke-width="3" stroke-linecap="round"><path d="M20 488h54m155-17h73m150 33h66m175-20h91m125 27h68m104-36h56"/></g>
+              <!-- Foreground land rises above the shoreline; the cottage sits entirely on this bank. -->
+              <path d="M0 492Q150 452 300 468Q460 490 600 456Q735 424 865 443Q1045 470 1200 430V630H0Z" fill="url(#meadow)"/>
+              <path d="M0 548Q175 500 350 535Q520 568 700 526Q880 485 1040 524Q1135 545 1200 516V630H0Z" fill="#83a77e"/>
+              <path d="M0 586Q185 548 360 576T720 568T1040 570T1200 558V630H0Z" fill="#719777" opacity=".72"/>
+              <!-- Cottage shadow -->
+              <ellipse cx="820" cy="465" rx="142" ry="18" fill="#426b60" opacity=".2" filter="url(#houseShadow)"/>
+              <g class="cottage">
+                <path d="M865 257V211H894V302H865Z" fill="#a96e68" stroke="#80545a" stroke-width="4"/><path d="M858 210H901V220H858Z" fill="#f2d9c1" stroke="#80545a" stroke-width="3"/>
+                <rect x="738" y="329" width="164" height="126" rx="3" fill="url(#cottageWall)" stroke="#a87968" stroke-width="4"/>
+                <path d="M730 343H910V355H730Z" fill="#f7e5ce" stroke="#a87968" stroke-width="2"/>
+                <!-- solid roof body and complete tile rows -->
+                <path d="M710 337L820 246L930 337Z" fill="url(#roofTile)" stroke="#784d56" stroke-width="5" stroke-linejoin="round"/>
+                <g clip-path="url(#roofClip)" fill="none" stroke-linecap="round">
+                  <path d="M700 278H940M700 296H940M700 314H940M700 332H940" stroke="#d69a88" stroke-width="4" opacity=".9"/>
+                  <path d="M760 270V286M785 270V286M810 270V286M835 270V286M860 270V286M885 270V286M745 289V304M770 289V304M795 289V304M820 289V304M845 289V304M870 289V304M895 289V304M730 307V323M755 307V323M780 307V323M805 307V323M830 307V323M855 307V323M880 307V323M905 307V323" stroke="#794f56" stroke-width="2" opacity=".45"/>
+                </g>
+                <path d="M704 337H936" stroke="#754b54" stroke-width="7" stroke-linecap="round"/>
+                <rect x="756" y="366" width="38" height="43" rx="3" fill="#83b9b7" stroke="#fff5e6" stroke-width="6"/><path d="M775 367V408M757 387H793" stroke="#fff5e6" stroke-width="3"/>
+                <rect x="846" y="366" width="38" height="43" rx="3" fill="#83b9b7" stroke="#fff5e6" stroke-width="6"/><path d="M865 367V408M847 387H883" stroke="#fff5e6" stroke-width="3"/>
+                <path d="M798 455V414Q798 391 820 391Q842 391 842 414V455Z" fill="#80565a"/><circle cx="834" cy="429" r="3.5" fill="#f4d69c"/>
+                <path d="M786 456H854" stroke="#e8c8a9" stroke-width="7" stroke-linecap="round"/><path d="M770 459H870" stroke="#9b8069" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+              </g>
+              <!-- Three birds make small, continuous looping flights around the mountain. -->
+              <g transform="translate(485 220)" fill="none" stroke="#6f6968" stroke-width="4" stroke-linecap="round"><path d="M-17 2Q-8-9 0 2Q8-9 17 2"><animateMotion dur="13s" repeatCount="indefinite" path="M0 0 C30 -25 72 -20 82 5 C91 30 53 43 18 28 C-10 15 -18 4 0 0"/></path></g>
+              <g transform="translate(610 285)" fill="none" stroke="#746967" stroke-width="3.5" stroke-linecap="round"><path d="M-13 1Q-6-7 0 1Q6-7 13 1"><animateMotion dur="11s" begin="-3s" repeatCount="indefinite" path="M0 0 C23 -20 52 -17 63 4 C72 25 37 35 12 22 C-9 10 -15 3 0 0"/></path></g>
+              <g transform="translate(915 230)" fill="none" stroke="#746967" stroke-width="3" stroke-linecap="round"><path d="M-10 1Q-5-6 0 1Q5-6 10 1"><animateMotion dur="15s" begin="-7s" repeatCount="indefinite" path="M0 0 C20 -16 45 -14 54 4 C62 20 32 29 9 18 C-8 9 -12 3 0 0"/></path></g>
+              <!-- Flowers sway gently as complete plants: stem, leaves and petals move together. -->
+              <g transform="translate(145 612)"><g class="flower-sway"><path d="M0 0V-67M0-35Q-20-54-32-42M0-27Q18-48 31-39" fill="none" stroke="#527d62" stroke-width="5" stroke-linecap="round"/><path d="M-1-34Q-18-50-29-43Q-22-28-1-34M2-28Q20-45 29-39Q24-24 2-28" fill="#75a47b"/><g transform="translate(0 -72)" fill="#e99eaa"><ellipse cy="-13" rx="10" ry="15"/><ellipse cy="13" rx="10" ry="15"/><ellipse cx="-13" rx="15" ry="10"/><ellipse cx="13" rx="15" ry="10"/><ellipse cx="-9" cy="-9" rx="10" ry="13"/><ellipse cx="9" cy="-9" rx="10" ry="13"/></g><circle cy="-72" r="6" fill="#f5d58d"/></g></g>
+              <g transform="translate(300 615)"><g class="flower-sway delay"><path d="M0 0V-55M0-28Q-16-43-27-35M0-23Q15-39 26-32" fill="none" stroke="#527d62" stroke-width="4.5" stroke-linecap="round"/><path d="M-1-28Q-15-42-25-36Q-18-24-1-28M1-23Q17-38 25-32Q20-19 1-23" fill="#75a47b"/><g transform="translate(0 -60)" fill="#f2d49c"><ellipse cy="-10" rx="9" ry="13"/><ellipse cy="10" rx="9" ry="13"/><ellipse cx="-10" rx="13" ry="9"/><ellipse cx="10" rx="13" ry="9"/></g><circle cy="-60" r="5" fill="#fff0c6"/></g></g>
+              <g transform="translate(1020 615)"><g class="flower-sway"><path d="M0 0V-66M0-34Q-18-52-30-41M0-27Q17-46 29-38" fill="none" stroke="#527d62" stroke-width="5" stroke-linecap="round"/><path d="M-1-34Q-17-48-28-42Q-21-27-1-34M1-27Q19-43 28-38Q22-23 1-27" fill="#75a47b"/><g transform="translate(0 -71)" fill="#e8a0ad"><ellipse cy="-13" rx="10" ry="15"/><ellipse cy="13" rx="10" ry="15"/><ellipse cx="-13" rx="15" ry="10"/><ellipse cx="13" rx="15" ry="10"/><ellipse cx="-9" cy="-9" rx="10" ry="13"/><ellipse cx="9" cy="-9" rx="10" ry="13"/></g><circle cy="-71" r="6" fill="#f5d58d"/></g></g>
+              <g transform="translate(1140 615)"><g class="flower-sway delay"><path d="M0 0V-55M0-28Q-15-43-25-35M0-23Q15-39 25-32" fill="none" stroke="#527d62" stroke-width="4.5" stroke-linecap="round"/><g transform="translate(0 -60)" fill="#d8b4d0"><ellipse cy="-10" rx="9" ry="13"/><ellipse cy="10" rx="9" ry="13"/><ellipse cx="-10" rx="13" ry="9"/><ellipse cx="10" rx="13" ry="9"/></g><circle cy="-60" r="5" fill="#f5d58d"/></g></g>
+              <!-- Butterflies hover close to the flowers; wing flap is independent of flight. -->
+              <g transform="translate(190 520)"><g class="butterfly-flight"><g class="butterfly-wing-left" fill="#e9a0ad" stroke="#b97988" stroke-width="1.5"><path d="M0 0C-24-28-39-9-25 9C-15 20-6 12 0 0Z"/><path d="M-2 3C-20 19-18 34-7 31C1 28 3 14-2 3Z"/></g><g class="butterfly-wing-right" fill="#f2c49e" stroke="#c18c78" stroke-width="1.5"><path d="M0 0C24-28 39-9 25 9C15 20 6 12 0 0Z"/><path d="M2 3C20 19 18 34 7 31C-1 28-3 14 2 3Z"/></g><path d="M0-2V26M0 0Q-6-14-13-15M0 0Q6-14 13-15" fill="none" stroke="#70535a" stroke-width="2" stroke-linecap="round"/></g></g>
+              <g transform="translate(1060 525) scale(.8)"><g class="butterfly-flight delay"><g class="butterfly-wing-left" fill="#d8afd0" stroke="#a77e9d" stroke-width="1.5"><path d="M0 0C-24-28-39-9-25 9C-15 20-6 12 0 0Z"/><path d="M-2 3C-20 19-18 34-7 31C1 28 3 14-2 3Z"/></g><g class="butterfly-wing-right" fill="#f3c99f" stroke="#c18c78" stroke-width="1.5"><path d="M0 0C24-28 39-9 25 9C15 20 6 12 0 0Z"/><path d="M2 3C20 19 18 34 7 31C-1 28-3 14 2 3Z"/></g><path d="M0-2V26M0 0Q-6-14-13-15M0 0Q6-14 13-15" fill="none" stroke="#70535a" stroke-width="2" stroke-linecap="round"/></g></g>
+              <g fill="none" stroke="#527b60" stroke-width="4" stroke-linecap="round" opacity=".8"><path d="M45 625q-8-27-24-38m24 38q4-30 22-43m1085 43q-8-27-24-38m24 38q4-30 22-43"/></g>
+            </g>
+          </svg>
+        </div>
+        <div class="scene-caption"><span>a quiet little world, made with love ♡</span><span>take a breath · stay awhile</span></div>
+      </section>
       <section class="section"><div class="panel reveal"><div class="kicker">little pieces of us</div><h2 class="heading">Our little memories</h2><p class="subheading">some moments that deserve a place to stay</p>
         <div class="photos">
           <figure class="photo-card" style="--tilt:-2deg"><div class="photo-frame"><img src="assets/photo1.png" alt="Our memory one" loading="lazy"><span class="photo-fallback">a lovely moment ♡</span></div><figcaption class="photo-caption">a moment to remember</figcaption></figure>
